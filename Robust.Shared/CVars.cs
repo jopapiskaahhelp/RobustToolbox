@@ -99,6 +99,14 @@ namespace Robust.Shared
             CVarDef.Create("net.receivebuffersize", 131071, CVar.ARCHIVE);
 
         /// <summary>
+        /// If true, packets that do not fit into a full UDP send buffer are queued and retried for a short time
+        /// instead of being dropped, service packets are sent first, and the reliable send window shrinks while
+        /// the socket is congested and grows back as acknowledgements arrive. Server only.
+        /// </summary>
+        public static readonly CVarDef<bool> NetSendBackpressure =
+            CVarDef.Create("net.send_backpressure", true, CVar.ARCHIVE | CVar.SERVERONLY);
+
+        /// <summary>
         /// Size of the pool for Lidgren's array buffers to send messages.
         /// Set to 0 to disable pooling; max is 8192.
         /// </summary>
