@@ -809,6 +809,7 @@ namespace Robust.Shared.Network
             {
                 netConfig.SetMessageTypeEnabled(NetIncomingMessageType.ConnectionApproval, true);
                 netConfig.MaximumConnections = _config.GetEffectiveMaxConnections();
+                netConfig.SendBackpressure = _config.GetCVar(CVars.NetSendBackpressure);
             }
             else
             {
