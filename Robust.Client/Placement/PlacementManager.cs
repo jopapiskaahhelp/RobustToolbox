@@ -349,9 +349,10 @@ namespace Robust.Client.Placement
             {
                 InputManager.Contexts.SetActiveContext("editor");
             }
-            else
+            // Entity systems are already shut down when windows get closed after a disconnect.
+            else if (_entitySystemManager.TryGetEntitySystem<InputSystem>(out var inputSystem))
             {
-                _entitySystemManager.GetEntitySystem<InputSystem>().SetEntityContextActive();
+                inputSystem.SetEntityContextActive();
             }
         }
 
